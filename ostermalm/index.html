@@ -244,6 +244,9 @@ body{margin:0;background:var(--ink);color:var(--chalk);overflow:hidden;
 .hx-who b{font:900 52px/.95 var(--display);text-transform:uppercase;color:#fff;text-wrap:balance}
 .hx-who .div{align-self:flex-start;font:700 24px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;padding:9px 12px 7px;border-radius:4px;background:#ffe600;color:#1e1236}
 .hx-who .slot{font:600 30px/1.2 var(--body);color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+.hx-who .slot em{font-style:normal}
+.hx-who .slot.hl{align-self:flex-start;margin-top:6px;font:900 64px/1 var(--display);text-transform:uppercase;color:#1e1236;background:#ffe600;padding:12px 20px 8px;border-radius:8px;box-shadow:0 0 0 4px rgba(255,230,0,.35),0 0 40px rgba(255,230,0,.55);animation:hxPulse 1.6s ease-in-out infinite}
+@keyframes hxPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .hx-qr{display:flex;flex-direction:column;align-items:center;gap:8px}
 .hx-qr i{display:flex;align-items:center;justify-content:center;width:150px;height:150px;box-sizing:border-box;background:#fff;padding:9px;border-radius:10px}
 .hx-qr i svg,.hx-qr i img{display:block;width:100%;height:100%}
@@ -374,8 +377,8 @@ const HYROX_UNTIL = new Date(2026,11,1); /* dold fr.o.m. 1 dec 2026 */
 const HX_STHLM_UNTIL = new Date(2026,11,14);
 const HX_STHLM = [
   {day:"11", wd:"Fredag", who:"Fanny Rahm", div:"Women Doubles Open", slot:"16.10–18.00", qr:""},
-  {day:"12", wd:"Lördag", who:"Daniel Ekstam", div:"Men Singles Open", slot:"08.00–11.00", qr:""},
-  {day:"12", wd:"Lördag", who:"Maria Öberg & Julia Danek", div:"Women Doubles Pro", slot:"14.50–15.50", qr:""}
+  {day:"12", wd:"Lördag", who:"Daniel Ekstam", div:"Men Singles Open", start:"09.30", hl:1, qr:""},
+  {day:"12", wd:"Lördag", who:"Maria Öberg & Julia Danek", div:"Women Doubles Pro", start:"18.00", qr:""}
 ];
 /* gör veckodag och månad exakt lika breda som datumsiffran */
 function hxFit(root){root.querySelectorAll('.hx-day').forEach(d=>{const w=d.querySelector('b').offsetWidth;if(!w)return;d.style.width=w+'px';d.querySelectorAll('.sp').forEach(sp=>{sp.style.fontSize='';sp.style.width='max-content';const n=sp.offsetWidth,f=parseFloat(getComputedStyle(sp).fontSize);sp.style.width='';if(n>w)sp.style.fontSize=(f*w/n*0.98)+'px'})})}
@@ -400,7 +403,7 @@ function buildSlides(){
     <h2 class="hx-heja">Kom och heja på oss!</h2>
     <div class="hx-list">${HX_STHLM.map(r=>`<div class="hx-row">
       <div class="hx-day">${hxSpread(r.wd,"wd")}<b>${esc(r.day)}</b>${hxSpread("December","mo")}</div>
-      <div class="hx-who"><b>${esc(r.who)}</b><span class="div">${esc(r.div)}</span><span class="slot">Startslot ${esc(r.slot)}</span></div>
+      <div class="hx-who"><b>${esc(r.who)}</b><span class="div">${esc(r.div)}</span>${r.start? `<span class="slot${r.hl?" hl":""}">Start <em>kl ${esc(r.start)}</em></span>` : `<span class="slot">Startslot ${esc(r.slot)}</span>`}</div>
       <div class="hx-qr">${r.qr? `<i>${r.qr.trim().startsWith("<svg")? r.qr : `<img src="${r.qr}" alt="">`}</i>` : `<i class="empty">QR<br>kommer</i>`}<small>Följ i Roxfit</small></div>
     </div>`).join("")}</div>`});
   s.push(scheduleSlide());
