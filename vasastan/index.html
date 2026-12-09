@@ -229,6 +229,7 @@ body{margin:0;background:var(--ink);color:var(--chalk);overflow:hidden;
 .hx-st-logo{display:flex;flex-direction:column;align-items:center;margin-bottom:10px}
 .hx-st-logo b{font:700 150px/1 var(--body);letter-spacing:.42em;padding-left:.42em;color:#ffe600}
 .hx-st-logo span{margin-top:14px;font:500 54px/1 var(--body);letter-spacing:.62em;padding-left:.62em;color:#fff}
+.hx-st-logo em{margin-top:26px;font:700 44px/1 var(--label);font-style:normal;letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;color:#ffe600}
 .hx-heja{margin:auto 0 0;font:900 64px/.9 var(--display);text-transform:uppercase;color:#fff}
 .hx-st-head .eyebrow{padding-left:.3em}
 .hx-st .lead{color:#fff;font-size:40px;max-width:none}
@@ -433,7 +434,7 @@ function buildSlides(){
     <div class="hx-chips"><span class="pb">Nytt PB</span><span>4:a i klassen</span><span>18:e totalt</span></div>
     <div class="hx-stats"><div><small>Löpning</small><b>38:10</b></div><div><small>Stationer</small><b>31:55</b></div><div><small>Roxzone</small><b>4:26</b></div><div><small>Snittempo</small><b>4:53<i>/km</i></b></div><div><small>Snitt löpning</small><b>4:46</b></div></div>`});
   if(new Date()<HX_STHLM_UNTIL) s.push({bg:"hyroxbg",cls:"hx-st",dur:14000,html:`
-    <div class="hx-st-head"><div class="hx-st-logo"><b>HYROX</b><span>STOCKHOLM</span></div>
+    <div class="hx-st-head"><div class="hx-st-logo"><b>HYROX</b><span>STOCKHOLM</span><em>Strawberry Arena</em></div>
       <div class="eyebrow">10–13 december</div></div>
     <h2 class="hx-heja">Kom och heja på oss!</h2>
     <div class="hx-list">${HX_STHLM.map(r=>`<div class="hx-row">
